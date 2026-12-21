@@ -82,11 +82,6 @@
   .lift{ transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease); }
   .lift:hover{ transform:translateY(-6px); }
 
-  /* marquee */
-  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
-  .marquee-track{ display:flex; width:max-content; animation:marquee 38s linear infinite; }
-  .marquee:hover .marquee-track{ animation-play-state:paused; }
-
   /* whatsapp pulse */
   @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(37,211,102,.55);} 70%{ box-shadow:0 0 0 18px rgba(37,211,102,0);} 100%{ box-shadow:0 0 0 0 rgba(37,211,102,0);} }
   .pulse{ animation:pulse 2.4s infinite; }
@@ -96,7 +91,6 @@
 
   @media (prefers-reduced-motion: reduce){
     .reveal,.reveal-x{ opacity:1 !important; transform:none !important; transition:none; }
-    .marquee-track{ animation:none; }
     .pulse{ animation:none; }
     .floaty{ animation:none; }
     html{ scroll-behavior:auto; }
@@ -208,7 +202,7 @@
         </div>
         <h1 class="reveal font-display text-4xl sm:text-5xl lg:text-[58px] leading-[1.04] font-800 text-white mb-6" style="font-weight:800">
           Peças para caminhão e carreta,
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-steel">direto da distribuidora.</span>
+          <span class="text-sky-300">direto da distribuidora.</span>
         </h1>
         <p class="reveal text-lg text-sky-100/80 max-w-xl mb-8 leading-relaxed">
           Freios, suspensão e acessórios com pronta-entrega e preço sem intermediários.
@@ -216,7 +210,7 @@
         </p>
         <div class="reveal flex flex-wrap items-center gap-4 mb-10">
           <a href="https://wa.me/5544991227026" target="_blank" rel="noopener"
-             class="group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-sky-500 px-7 py-4 text-[15px] font-bold text-navy-950 shadow-cta hover:-translate-y-0.5 transition-all duration-300">
+             class="group inline-flex items-center gap-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 px-7 py-4 text-[15px] font-bold text-navy-950  transition-all duration-300">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
             Solicitar cotação agora
             <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -637,13 +631,7 @@
     <p class="text-sky-700 font-semibold text-[14px] uppercase tracking-wider mb-2">Nossos fornecedores</p>
     <h2 class="font-display text-2xl lg:text-3xl font-800 text-navy-900" style="font-weight:800">Trabalhamos com as melhores marcas do mercado.</h2>
   </div>
-  <div class="marquee relative overflow-hidden" style="mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
-    <div class="marquee-track gap-4">
-      <!-- group repeated twice for seamless loop -->
-      <div class="flex gap-4 pr-4" id="brandSet"></div>
-      <div class="flex gap-4 pr-4" id="brandSet2"></div>
-    </div>
-  </div>
+  <div class="max-w-6xl mx-auto px-6"><div class="flex flex-wrap justify-center gap-3" id="brandSet"></div></div>
 </section>
 
 <!-- ============ TESTIMONIALS ============ -->
@@ -653,41 +641,20 @@
       <p class="text-sky-700 font-semibold text-[14px] uppercase tracking-wider mb-3">Depoimentos</p>
       <h2 class="font-display text-3xl lg:text-[40px] font-800 text-navy-900 leading-tight" style="font-weight:800">Quem vive na estrada confia na Napel.</h2>
     </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <figure class="reveal lift rounded-3xl border border-slate-100 bg-slate-50/60 p-7 shadow-soft hover:border-sky-200">
-        <div class="flex gap-1 text-sky-500 mb-4">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg>
-        </div>
-        <blockquote class="text-[15px] text-slate-700 leading-relaxed mb-6">"Quebrei a mola perto de Maringá e em pouco tempo já estava com a peça na mão. Atendimento rápido e preço justo. Salvou minha viagem."</blockquote>
-        <figcaption class="flex items-center gap-3">
-          <div class="grid place-items-center w-11 h-11 rounded-full bg-navy-900 text-sky-300 font-bold">JC</div>
-          <div><p class="font-semibold text-navy-900 text-[15px]">João Carlos</p><p class="text-[13px] text-slate-500">Caminhoneiro autônomo</p></div>
-        </figcaption>
-      </figure>
-
-      <figure class="reveal lift rounded-3xl border border-slate-100 bg-slate-50/60 p-7 shadow-soft hover:border-sky-200">
-        <div class="flex gap-1 text-sky-500 mb-4">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg>
-        </div>
-        <blockquote class="text-[15px] text-slate-700 leading-relaxed mb-6">"Compro para a frota há anos. Variedade enorme de freio e suspensão, e as condições de pagamento ajudam demais no fluxo de caixa."</blockquote>
-        <figcaption class="flex items-center gap-3">
-          <div class="grid place-items-center w-11 h-11 rounded-full bg-navy-900 text-sky-300 font-bold">MS</div>
-          <div><p class="font-semibold text-navy-900 text-[15px]">Marcos Silva</p><p class="text-[13px] text-slate-500">Gestor de frota</p></div>
-        </figcaption>
-      </figure>
-
-      <figure class="reveal lift rounded-3xl border border-slate-100 bg-slate-50/60 p-7 shadow-soft hover:border-sky-200">
-        <div class="flex gap-1 text-sky-500 mb-4">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg>
-        </div>
-        <blockquote class="text-[15px] text-slate-700 leading-relaxed mb-6">"Tenho oficina e a Napel virou meu fornecedor de confiança. Peça de procedência, entrega no prazo e suporte que entende do pesado."</blockquote>
-        <figcaption class="flex items-center gap-3">
-          <div class="grid place-items-center w-11 h-11 rounded-full bg-navy-900 text-sky-300 font-bold">RA</div>
-          <div><p class="font-semibold text-navy-900 text-[15px]">Rafael Alves</p><p class="text-[13px] text-slate-500">Dono de oficina</p></div>
-        </figcaption>
-      </figure>
-    </div>
-    <p class="reveal text-center text-[12px] text-slate-400 mt-8">Depoimentos ilustrativos para o mockup — serão substituídos por avaliações reais de clientes.</p>
+    <div class="grid md:grid-cols-3 gap-6"><figure class="reveal rounded-2xl border border-slate-200 bg-white p-7">
+        <div class="flex gap-1 text-amber-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg></div>
+        <blockquote class="text-[17px] text-slate-800 leading-relaxed mb-6">"Muito bom, ótimo atendimento e preços diferenciados."</blockquote>
+        <figcaption class="text-[13px] font-semibold text-slate-500">Google · Maringá · dez 2026</figcaption>
+      </figure><figure class="reveal rounded-2xl border border-slate-200 bg-white p-7">
+        <div class="flex gap-1 text-amber-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg></div>
+        <blockquote class="text-[17px] text-slate-800 leading-relaxed mb-6">"Perfeita, dentro do pretendido e das especificações!"</blockquote>
+        <figcaption class="text-[13px] font-semibold text-slate-500">Loja Napel · dez 2026</figcaption>
+      </figure><figure class="reveal rounded-2xl border border-slate-200 bg-white p-7">
+        <div class="flex gap-1 text-amber-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .6-5.3 4.6 1.6 6.9L12 17.3 5.1 20.6l1.6-6.9L1.4 9.1l7-.6L12 2z"/></svg></div>
+        <blockquote class="text-[17px] text-slate-800 leading-relaxed mb-6">"Produto bem embalado, veio rápido."</blockquote>
+        <figcaption class="text-[13px] font-semibold text-slate-500">Shopee · dez 2026</figcaption>
+      </figure></div>
+    <p class="reveal text-center mt-8"><a href="/avaliacoes/" class="text-sky-700 font-semibold hover:underline">Ver todas as avaliações (Google, Mercado Livre, Shopee e loja)</a></p>
   </div>
 </section>
 
@@ -700,10 +667,10 @@
   </div>
   <div class="relative max-w-5xl mx-auto px-6 text-center">
     <div class="reveal inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-[13px] font-semibold text-emerald-300 mb-6">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Estoque imediato
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Estoque imediato
     </div>
     <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-[50px] font-800 text-white leading-[1.08] mb-5" style="font-weight:800">
-      Precisa da peça <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-steel">agora?</span><br class="hidden sm:block" /> A gente resolve.
+      Precisa da peça <span class="text-sky-300">agora?</span><br class="hidden sm:block" /> A gente resolve.
     </h2>
     <p class="reveal text-lg text-sky-100/80 max-w-2xl mx-auto mb-9">
       Garantia de qualidade e procedência em todas as peças. Mande sua cotação e receba resposta em minutos.
@@ -838,10 +805,10 @@
 
   // ---------- supplier marquee ----------
   const brands = ['Canaparts','Brakematic','Boff','Duroline','Belenus','AESA','Delbrake','Amalcaburio','GBR','Cipec','IABV','Alupar','Suspensys','Fontaine','Jost','Cobreq','Continental','Fras-le','Master','Imdepa'];
-  const chip = b => `<span class="grid place-items-center px-7 py-4 rounded-2xl bg-white border border-slate-100 shadow-soft text-navy-900 font-display font-700 text-lg whitespace-nowrap" style="font-weight:700">${b}</span>`;
+  const chip = b => `<span class="grid place-items-center px-5 py-3 rounded-xl bg-white border border-slate-200 text-navy-900 font-display font-700 text-base whitespace-nowrap" style="font-weight:700">${b}</span>`;
   const html = brands.map(chip).join('');
   document.getElementById('brandSet').innerHTML = html;
-  document.getElementById('brandSet2').innerHTML = html;
+  
 
   // ---------- scroll reveal + stagger ----------
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
